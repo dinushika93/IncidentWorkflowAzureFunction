@@ -4,8 +4,9 @@ This .NET 8 isolated Azure Function watches the `artifacts` blob container. `.lo
 
 ## Configuration
 
-- `AzureWebJobsStorage`: Storage connection string used by the blob trigger and queue client.
-- `CONTAINER_NAME`: Source container; defaults to `artifacts` in the sample settings.
+- `AzureWebJobsStorage`: Azure Functions host storage connection string.
+- `INCIDENT_STORAGE_CONNECTION`: Storage connection string used by the blob trigger and queue client.
+- `BLOB_CONTAINER_NAME`: Source container; defaults to `artifacts`.
 - `QUEUE_NAME`: Destination queue; defaults to `incident-queue`.
 
 The message schema is:
@@ -24,7 +25,9 @@ The message schema is:
 3. Start the project with `func start` or the VS Code launch profile.
 4. Inspect `incident-queue` using Storage Explorer.
 
-`local.settings.json` uses `UseDevelopmentStorage=true`; do not commit production connection strings.
+`local.settings.json` contains local Azurite settings and is ignored by Git. Do not commit production connection strings.
+
+Non-secret defaults are also included in `appsettings.json`. Azure Function App settings override those defaults in hosted environments.
 
 ## Deploy with Bicep
 
